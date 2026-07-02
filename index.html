@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raghuraj & Tapaswi — Wedding Planner</title>
+<style>
+  :root {
+    --burgundy: #570013;
+    --burgundy-light: #7a0019;
+    --burgundy-pale: #f9eff0;
+    --gold: #C4973A;
+    --gold-light: #e8c97a;
+    --cream: #FBF8F3;
+    --cream-dark: #F2EDE4;
+    --text: #1A1A1A;
+    --text-muted: #6B6560;
+    --border: #E8E0D8;
+    --white: #FFFFFF;
+    --green: #2D7A4F;
+    --green-bg: #EBF5EF;
+    --orange: #D4730A;
+    --orange-bg: #FDF3E3;
+    --red: #B91C1C;
+    --red-bg: #FEF2F2;
+    --shadow: 0 1px 3px rgba(87,0,19,0.08), 0 1px 2px rgba(87,0,19,0.04);
+    --shadow-md: 0 4px 12px rgba(87,0,19,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--cream);
+    color: var(--text);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 240px;
+    background: var(--burgundy);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .sidebar-logo h1 {
+    font-size: 15px;
+    color: var(--gold-light);
+    font-weight: normal;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+  .sidebar-logo .subtitle {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    font-family: 'Arial', sans-serif;
+    margin-top: 4px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sidebar-dates {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .date-chip {
+    background: rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+  }
+  .date-chip:last-child { margin-bottom: 0; }
+  .date-chip .event-name { color: var(--gold-light); font-weight: bold; font-size: 11px; }
+  .date-chip .event-date { color: rgba(255,255,255,0.7); margin-top: 1px; }
+  .date-chip .event-loc { color: rgba(255,255,255,0.45); }
+
+  .sidebar-nav { padding: 12px 0; flex: 1; }
+  .nav-section-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 20px 4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .nav-item:hover { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); }
+  .nav-item.active {
+    color: var(--gold-light);
+    background: rgba(196,151,58,0.12);
+    border-left-color: var(--gold);
+  }
+  .nav-item .icon { font-size: 15px; width: 18px; text-align: center; }
+
+  .sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page { display: none; flex-direction: column; padding: 28px 32px; min-height: 100%; }
+  .page.active { display: flex; }
+
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-title {
+    font-size: 22px;
+    color: var(--burgundy);
+    font-weight: normal;
+    letter-spacing: 0.01em;
+  }
+  .page-subtitle {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+  .card-header {
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-title {
+    font-size: 14px;
+    color: var(--burgundy);
+    letter-spacing: 0.02em;
+  }
+  .card-body { padding: 16px 20px; }
+
+  /* ── GRID LAYOUTS ── */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  /* ── STAT CARDS ── */
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .stat-value {
+    font-size: 26px;
+    color: var(--burgundy);
+    letter-spacing: -0.02em;
+  }
+  .stat-sub {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ── COUNTDOWN ── */
+  .countdown-card {
+    background: var(--burgundy);
+    border-radius: 10px;
+    padding: 22px 24px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .countdown-label { font-family: 'Arial', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; }
+  .countdown-title { font-size: 18px; color: var(--gold-light); margin: 4px 0; }
+  .countdown-sub { font-family: 'Arial', sans-serif; font-size: 12px; color: rgba(255,255,255,0.6); }
+  .countdown-days {
+    text-align: right;
+  }
+  .countdown-number { font-size: 52px; color: var(--gold-light); line-height: 1; letter-spacing: -0.04em; }
+  .countdown-days-label { font-family: 'Arial', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    background: var(--cream-dark);
+    border-radius: 99px;
+    height: 8px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--gold);
+    transition: width 0.6s ease;
+  }
+  .progress-bar-fill.over { background: var(--red); }
+  .progress-bar-fill.safe { background: var(--green); }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+  }
+  .badge-gold { background: #FFF3D0; color: #A07010; }
+  .badge-green { background: var(--green-bg); color: var(--green); }
+  .badge-red { background: var(--red-bg); color: var(--red); }
+  .badge-orange { background: var(--orange-bg); color: var(--orange); }
+  .badge-gray { background: #F0EEEC; color: var(--text-muted); }
+  .badge-burgundy { background: var(--burgundy-pale); color: var(--burgundy); }
+
+  /* ── EVENT CARDS ── */
+  .event-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .event-card:hover { box-shadow: var(--shadow-md); }
+  .event-card-top {
+    background: var(--burgundy);
+    padding: 14px 16px;
+    color: var(--white);
+  }
+  .event-card-top .event-num {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .event-card-top .event-name-big { font-size: 16px; color: var(--gold-light); margin: 2px 0; }
+  .event-card-top .event-date-big {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  .event-card-body { padding: 14px 16px; }
+  .event-meta {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .event-budget-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 10px;
+  }
+  .event-budget-amt {
+    font-size: 18px;
+    color: var(--burgundy);
+  }
+  .event-budget-target {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ── BUDGET TABLE ── */
+  .budget-table { width: 100%; border-collapse: collapse; font-family: 'Arial', sans-serif; font-size: 13px; }
+  .budget-table th {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: normal;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .budget-table th:not(:first-child) { text-align: right; }
+  .budget-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--cream-dark);
+    vertical-align: middle;
+  }
+  .budget-table td:not(:first-child) { text-align: right; }
+  .budget-table tr:last-child td { border-bottom: none; }
+  .budget-table .category-name { color: var(--text); font-weight: bold; }
+  .budget-table .category-sub { color: var(--text-muted); font-size: 11px; margin-top: 1px; }
+  .budget-table tr:hover td { background: var(--cream); }
+
+  .budget-total-row td {
+    background: var(--burgundy-pale) !important;
+    font-weight: bold;
+    color: var(--burgundy);
+    border-top: 2px solid var(--burgundy);
+    border-bottom: none !important;
+  }
+
+  /* ── GUEST TABLE ── */
+  .guest-table { width: 100%; border-collapse: collapse; font-family: 'Arial', sans-serif; font-size: 13px; }
+  .guest-table th {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: normal;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0 10px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .guest-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--cream-dark);
+    vertical-align: middle;
+  }
+  .guest-table tr:hover td { background: var(--cream); }
+  .guest-table tr:last-child td { border-bottom: none; }
+  .event-dot {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 22px;
+  }
+  .dot-yes { background: var(--green-bg); color: var(--green); }
+  .dot-no { background: #F0EEEC; color: #CCC; }
+
+  /* ── VENDOR CARDS ── */
+  .vendor-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .vendor-row:last-child { border-bottom: none; }
+  .vendor-name { font-size: 14px; color: var(--text); }
+  .vendor-meta { font-family: 'Arial', sans-serif; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .vendor-amount { font-size: 16px; color: var(--burgundy); text-align: right; }
+  .vendor-amount-sub { font-family: 'Arial', sans-serif; font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+  /* ── CHECKLIST ── */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--cream-dark);
+    cursor: pointer;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    transition: all 0.15s;
+  }
+  .check-box.checked { background: var(--green); border-color: var(--green); color: white; }
+  .checklist-item .task-name { font-family: 'Arial', sans-serif; font-size: 13px; color: var(--text); }
+  .checklist-item .task-name.done { text-decoration: line-through; color: var(--text-muted); }
+  .checklist-item .task-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-family: 'Arial', sans-serif; }
+  .checklist-section-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    color: var(--burgundy);
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 0 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2px;
+  }
+
+  /* ── SEATING ── */
+  .seating-canvas {
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    position: relative;
+    min-height: 400px;
+    overflow: hidden;
+  }
+  .seating-stage {
+    background: var(--burgundy);
+    color: var(--gold-light);
+    text-align: center;
+    padding: 8px 24px;
+    border-radius: 6px;
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    width: 200px;
+    margin: 0 auto 24px;
+  }
+  .table-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  .table-circle {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.15s;
+    position: relative;
+  }
+  .table-circle:hover { border-color: var(--gold); box-shadow: var(--shadow-md); }
+  .table-circle.head-table { border-color: var(--gold); background: #FFF8EC; }
+  .table-circle .t-num { font-family: 'Arial', sans-serif; font-size: 10px; color: var(--text-muted); }
+  .table-circle .t-count { font-size: 18px; color: var(--burgundy); }
+  .table-circle .t-label { font-family: 'Arial', sans-serif; font-size: 9px; color: var(--text-muted); text-align: center; line-height: 1.2; margin-top: 1px; }
+  .table-circle .t-gold { font-family: 'Arial', sans-serif; font-size: 9px; color: var(--gold); font-weight: bold; margin-top: 1px; }
+
+  /* ── BUDGET DONUT ── */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .donut-svg { flex-shrink: 0; }
+  .donut-legend { flex: 1; }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+  }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── SEATING: DRAG & DROP ── */
+  .seating-layout { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: start; }
+  .unseated-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 14px;
+    max-height: 640px;
+    overflow-y: auto;
+    position: sticky;
+    top: 0;
+  }
+  .unseated-panel-title {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .guest-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    cursor: grab;
+    transition: all 0.15s;
+  }
+  .guest-chip:hover { border-color: var(--gold); background: var(--white); box-shadow: var(--shadow); }
+  .guest-chip.dragging { opacity: 0.4; }
+  .guest-chip .chip-name { color: var(--text); }
+  .guest-chip .chip-size { font-size: 10px; color: var(--gold); background: #FFF3D0; border-radius: 99px; padding: 1px 7px; flex-shrink: 0; }
+  .unseated-empty { font-family: 'Arial', sans-serif; font-size: 12px; color: var(--text-muted); text-align: center; padding: 20px 0; }
+
+  .table-circle.drag-over { border-color: var(--gold); background: #FFF8EC; box-shadow: 0 0 0 3px rgba(196,151,58,0.25); }
+  .table-circle.full { border-color: var(--green); }
+  .table-circle .t-seated-list { display: none; }
+  .table-detail-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-top: 16px;
+    padding: 16px 20px;
+  }
+  .table-detail-guest {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 5px 6px 5px 12px;
+    margin: 0 6px 6px 0;
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+  }
+  .table-detail-guest button {
+    background: var(--border);
+    border: none;
+    border-radius: 50%;
+    width: 16px; height: 16px;
+    font-size: 10px;
+    line-height: 16px;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+  .table-detail-guest button:hover { background: var(--red); color: white; }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .tab {
+    padding: 8px 16px;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.15s;
+  }
+  .tab:hover { color: var(--burgundy); }
+  .tab.active { color: var(--burgundy); border-bottom-color: var(--burgundy); font-weight: bold; }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ── INPUT ── */
+  input, select, textarea {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus, select:focus { border-color: var(--burgundy); background: var(--white); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--burgundy); color: var(--white); }
+  .btn-primary:hover { background: var(--burgundy-light); }
+  .btn-ghost { background: transparent; color: var(--burgundy); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--cream-dark); }
+
+  /* ── SECTION SPACING ── */
+  .section { margin-bottom: 24px; }
+
+  .amount-inr { font-family: 'Arial', sans-serif; }
+
+  /* ── TOOLTIP ── */
+  .tooltip-badge {
+    display: inline-block;
+    cursor: help;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--text-muted);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(87,0,19,0.3);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 12px;
+    width: 480px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(87,0,19,0.2);
+  }
+  .modal-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-title { font-size: 17px; color: var(--burgundy); }
+  .modal-close { cursor: pointer; color: var(--text-muted); font-size: 20px; background: none; border: none; }
+  .modal-body { padding: 20px 24px; }
+  .modal-footer { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
+
+  .form-row { margin-bottom: 14px; }
+  .form-label { display: block; font-family: 'Arial', sans-serif; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .form-row input, .form-row select, .form-row textarea { width: 100%; }
+
+  /* ── SNACKBAR ── */
+  .snackbar {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--text);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    box-shadow: var(--shadow-md);
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.25s;
+    pointer-events: none;
+  }
+  .snackbar.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h1>Raghuraj &amp; Tapaswi</h1>
+    <div class="subtitle">Wedding · Jan 2027</div>
+  </div>
+
+  <div class="sidebar-dates">
+    <div class="date-chip">
+      <div class="event-name">💍 Wedding Ceremony</div>
+      <div class="event-date">26 January 2027</div>
+      <div class="event-loc">Pali, Rajasthan</div>
+    </div>
+    <div class="date-chip">
+      <div class="event-name">🎊 Reception</div>
+      <div class="event-date">30 January 2027</div>
+      <div class="event-loc">Pune, Maharashtra</div>
+    </div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Plan</div>
+    <div class="nav-item active" onclick="navigate('dashboard')">
+      <span class="icon">🏠</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="navigate('events')">
+      <span class="icon">📅</span> Ceremonies
+    </div>
+    <div class="nav-item" onclick="navigate('budget')">
+      <span class="icon">₹</span> Budget
+    </div>
+    <div class="nav-section-label">Guests</div>
+    <div class="nav-item" onclick="navigate('guests')">
+      <span class="icon">👥</span> Guest List
+    </div>
+    <div class="nav-item" onclick="navigate('seating')">
+      <span class="icon">🪑</span> Seating
+    </div>
+    <div class="nav-section-label">Logistics</div>
+    <div class="nav-item" onclick="navigate('vendors')">
+      <span class="icon">🤝</span> Vendors
+    </div>
+    <div class="nav-item" onclick="navigate('checklist')">
+      <span class="icon">✅</span> Checklist
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    Built for Raghuraj &amp; Tapaswi<br>
+    Jan 2027 · Pali &amp; Pune
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- ══════════════════════════════════════════════════════
+       DASHBOARD
+  ══════════════════════════════════════════════════════ -->
+  <section class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Dashboard</div>
+        <div class="page-subtitle">Your wedding at a glance</div>
+      </div>
+      <div style="font-family:Arial;font-size:12px;color:var(--text-muted)" id="today-date"></div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown-card">
+      <div>
+        <div class="countdown-label">Counting down to</div>
+        <div class="countdown-title">Wedding Ceremony — Pali, Rajasthan</div>
+        <div class="countdown-sub">26 January 2027 · Followed by Reception in Pune on Jan 30</div>
+      </div>
+      <div class="countdown-days">
+        <div class="countdown-number" id="days-count">—</div>
+        <div class="countdown-days-label">DAYS TO GO</div>
+      </div>
+    </div>
+
+    <!-- KPI row -->
+    <div class="grid-4 section">
+      <div class="stat-card">
+        <div class="stat-label">Total Budget</div>
+        <div class="stat-value">₹98L</div>
+        <div class="stat-sub">Target: ₹81L</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ceremonies</div>
+        <div class="stat-value">9</div>
+        <div class="stat-sub">Across 2 cities</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Guest Attendance</div>
+        <div class="stat-value">364</div>
+        <div class="stat-sub">Reception (largest event)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Events Confirmed</div>
+        <div class="stat-value">2 / 9</div>
+        <div class="stat-sub">Wedding + Reception booked</div>
+      </div>
+    </div>
+
+    <!-- Budget overview + Events -->
+    <div class="grid-2 section">
+      <!-- Budget summary card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Budget Overview</div>
+          <button class="btn btn-ghost" style="font-size:12px;padding:5px 10px" onclick="navigate('budget')">View full →</button>
+        </div>
+        <div class="card-body">
+          <div id="budget-overview-list"></div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font-family:Arial;font-size:13px;color:var(--text-muted)">Total estimated spend</span>
+            <span style="font-size:20px;color:var(--burgundy)">₹98,00,000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px">
+            <span style="font-family:Arial;font-size:12px;color:var(--text-muted)">Family target</span>
+            <span style="font-family:Arial;font-size:14px;color:var(--green)">₹81,00,000</span>
+          </div>
+          <div class="progress-bar-wrap" style="margin-top:10px;height:10px">
+            <div class="progress-bar-fill" style="width:82.6%"></div>
+          </div>
+          <div style="font-family:Arial;font-size:11px;color:var(--text-muted);margin-top:5px">82.6% of target utilised (₹17L over target)</div>
+        </div>
+      </div>
+
+      <!-- Upcoming tasks -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Upcoming Tasks</div>
+          <button class="btn btn-ghost" style="font-size:12px;padding:5px 10px" onclick="navigate('checklist')">View all →</button>
+        </div>
+        <div class="card-body" style="padding:8px 20px">
+          <div id="upcoming-tasks"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini event grid -->
+    <div class="section">
+      <div style="font-family:Arial;font-size:13px;color:var(--text-muted);margin-bottom:12px">All Ceremonies</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px" id="mini-events"></div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       CEREMONIES
+  ══════════════════════════════════════════════════════ -->
+  <section class="page" id="page-events">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Ceremonies</div>
+        <div class="page-subtitle">9 functions across Pali, Rajasthan &amp; Pune, Maharashtra</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px" id="events-grid"></div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       BUDGET
+  ══════════════════════════════════════════════════════ -->
+  <section class="page" id="page-budget">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Budget Tracker</div>
+        <div class="page-subtitle">Per-event cost breakdown · Expenses by Tapaswi highlighted</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'tab-summary')">Summary</div>
+      <div class="tab" onclick="switchTab(this,'tab-wedding')">Wedding Details</div>
+      <div class="tab" onclick="switchTab(this,'tab-engagement')">Engagement Details</div>
+      <div class="tab" onclick="switchTab(this,'tab-contributors')">Contributors</div>
+    </div>
+
+    <!-- SUMMARY TAB -->
+    <div class="tab-pane active" id="tab-summary">
+      <div class="grid-3" style="margin-bottom:20px">
+        <div class="stat-card">
+          <div class="stat-label">Total Estimated</div>
+          <div class="stat-value" style="font-size:22px">₹98,00,000</div>
+          <div class="stat-sub">Across all events &amp; post-wedding</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Family Target</div>
+          <div class="stat-value" style="font-size:22px;color:var(--green)">₹81,00,000</div>
+          <div class="stat-sub">Optimistic scenario</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Gap vs Target</div>
+          <div class="stat-value" style="font-size:22px;color:var(--orange)">+₹17,00,000</div>
+          <div class="stat-sub">20.9% over target</div>
+        </div>
+      </div>
+
+      <div class="card section">
+        <div class="card-header"><div class="card-title">Budget Split by Category</div></div>
+        <div class="card-body" id="budget-donut-wrap"></div>
+      </div>
+
+      <div class="card section">
+        <div class="card-header"><div class="card-title">Budget by Category</div></div>
+        <div class="card-body" style="padding:0">
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th style="padding-left:20px">Category</th>
+                <th>Estimated (₹)</th>
+                <th>Target (₹)</th>
+                <th>By Tapaswi (₹)</th>
+                <th style="width:140px">vs Target</th>
+                <th style="padding-right:20px">Status</th>
+              </tr>
+            </thead>
+            <tbody id="budget-summary-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEDDING DETAILS TAB -->
+    <div class="tab-pane" id="tab-wedding">
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="stat-card">
+          <div class="stat-label">Wedding (Pune) Total</div>
+          <div class="stat-value" style="font-size:20px">₹41,85,000</div>
+          <div class="stat-sub">All line items — Orchid Hotel Baner</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">By Tapaswi</div>
+          <div class="stat-value" style="font-size:20px;color:var(--gold)">₹30,85,000</div>
+          <div class="stat-sub">Bride's family contribution</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Wedding Line Items — Pune (Jan 26, 2027)</div></div>
+        <div class="card-body" style="padding:0">
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th style="padding-left:20px">Category</th>
+                <th>Item</th>
+                <th>Estimated (₹)</th>
+                <th style="padding-right:20px">By Tapaswi</th>
+                <th style="padding-right:20px">Remarks</th>
+              </tr>
+            </thead>
+            <tbody id="wedding-detail-body"></tbody>
+            <tr class="budget-total-row">
+              <td style="padding-left:20px">TOTAL</td>
+              <td></td>
+              <td>41,85,000</td>
+              <td style="padding-right:20px">30,85,000</td>
+              <td style="padding-right:20px"></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENGAGEMENT DETAILS TAB -->
+    <div class="tab-pane" id="tab-engagement">
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="stat-card">
+          <div class="stat-label">Engagement (Pune) Total</div>
+          <div class="stat-value" style="font-size:20px">₹10,10,000</div>
+          <div class="stat-sub">All expenses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">By Tapaswi</div>
+          <div class="stat-value" style="font-size:20px;color:var(--gold)">₹8,10,000</div>
+          <div class="stat-sub">Bride's family (excl. hotel/transport)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Engagement Line Items</div></div>
+        <div class="card-body" style="padding:0">
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th style="padding-left:20px">Category</th>
+                <th>Item</th>
+                <th>Rough Amt — Rajasthan (₹)</th>
+                <th>Approx Amt — Pune (₹)</th>
+                <th style="padding-right:20px">By Tapaswi</th>
+                <th style="padding-right:20px">Remarks</th>
+              </tr>
+            </thead>
+            <tbody id="engagement-detail-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTRIBUTORS TAB -->
+    <div class="tab-pane" id="tab-contributors">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Tapaswi Family</div></div>
+          <div class="card-body">
+            <div style="font-size:28px;color:var(--burgundy);margin-bottom:4px">₹59,85,000</div>
+            <div style="font-family:Arial;font-size:12px;color:var(--text-muted);margin-bottom:16px">Primary contributor across all events</div>
+            <div class="vendor-row">
+              <div><div class="vendor-name">Engagement</div><div class="vendor-meta">Excluding hotel &amp; transport</div></div>
+              <div><div class="vendor-amount" style="font-size:14px">₹8,10,000</div></div>
+            </div>
+            <div class="vendor-row">
+              <div><div class="vendor-name">Marriage (Pune)</div><div class="vendor-meta">All except Davera airfare</div></div>
+              <div><div class="vendor-amount" style="font-size:14px">₹30,85,000</div></div>
+            </div>
+            <div class="vendor-row">
+              <div><div class="vendor-name">Reception (Jodhpur)</div><div class="vendor-meta">Airfare + Hotel by Tapaswi</div></div>
+              <div><div class="vendor-amount" style="font-size:14px">₹10,00,000</div></div>
+            </div>
+            <div class="vendor-row">
+              <div><div class="vendor-name">Vyahi Bhojan + Rituals</div><div class="vendor-meta">Puja events</div></div>
+              <div><div class="vendor-amount" style="font-size:14px">₹12,00,000</div></div>
+            </div>
+            <div style="padding-top:12px;margin-top:4px;border-top:2px solid var(--border);display:flex;justify-content:space-between">
+              <span style="font-family:Arial;font-size:13px;font-weight:bold">Wedding events subtotal</span>
+              <span style="font-size:16px;color:var(--burgundy);font-weight:bold">₹60,95,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Davera (Groom's) Family</div></div>
+          <div class="card-body">
+            <div style="font-size:28px;color:var(--burgundy);margin-bottom:4px">Airfare (Marriage)</div>
+            <div style="font-family:Arial;font-size:12px;color:var(--text-muted);margin-bottom:16px">Per original estimate notes</div>
+            <div class="vendor-row">
+              <div><div class="vendor-name">Airfare / Train / Taxi</div><div class="vendor-meta">For Marriage event</div></div>
+              <div><div class="vendor-amount" style="font-size:14px">₹6,00,000</div></div>
+            </div>
+            <div style="background:var(--orange-bg);border-radius:8px;padding:12px 14px;margin-top:16px;font-family:Arial;font-size:12px;color:var(--orange)">
+              ⚠️ Clarify split for Reception (Jodhpur) — notes say only Tapaswi covers airfare + hotel there
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-header"><div class="card-title">Post-Wedding Expenses (Personal)</div></div>
+        <div class="card-body" style="padding:0">
+          <table class="budget-table">
+            <thead>
+              <tr><th style="padding-left:20px">Item</th><th>Estimated (₹)</th><th style="padding-right:20px">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding-left:20px">Honeymoon</td><td>₹3,00,000</td><td style="padding-right:20px;font-size:12px;color:var(--text-muted)">Most tickets by points</td></tr>
+              <tr><td style="padding-left:20px">Canada Return</td><td>₹3,00,000</td><td style="padding-right:20px"></td></tr>
+              <tr><td style="padding-left:20px">Canada Home — 1 Year</td><td>₹27,00,000</td><td style="padding-right:20px;font-size:12px;color:var(--text-muted)">Family of 2 with vacations</td></tr>
+              <tr class="budget-total-row"><td style="padding-left:20px">Subtotal</td><td>₹33,00,000</td><td style="padding-right:20px"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       GUESTS
+  ══════════════════════════════════════════════════════ -->
+  <section class="page" id="page-guests">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Guest List</div>
+        <div class="page-subtitle" id="guests-subtitle">362 contacts · Attendance across 9 ceremonies</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="text" placeholder="Search guests…" id="guest-search" style="width:200px" oninput="filterGuests()">
+        <button class="btn btn-primary" onclick="openAddGuest()">+ Add Guest</button>
+      </div>
+    </div>
+
+    <!-- Event attendance summary -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px" id="event-attendance-chips"></div>
+
+    <!-- Guest table -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Guest Attendance by Event</div>
+        <div style="font-family:Arial;font-size:12px;color:var(--text-muted)">Numbers show head count</div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="guest-table" id="guest-main-table">
+          <thead>
+            <tr>
+              <th style="padding-left:16px;min-width:180px">Name</th>
+              <th>Eng.</th>
+              <th>Vyahi</th>
+              <th>Dev. Pratishta</th>
+              <th>Sangeet</th>
+              <th>Simant</th>
+              <th>Marriage</th>
+              <th>Reception</th>
+              <th>Laxmi P.</th>
+              <th>Satya N.</th>
+              <th style="padding-right:16px">Gift (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="guest-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SEATING
+  ══════════════════════════════════════════════════════ -->
+  <section class="page" id="page-seating">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Seating Chart</div>
+        <div class="page-subtitle">Drag guests onto a table to seat them</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <select id="seating-event-select" onchange="renderSeating()" style="font-size:13px">
+          <option value="reception">Reception — Pune (364 guests)</option>
+          <option value="marriage">Marriage — Pali (approx. 300)</option>
+          <option value="sangeet">Sangeet</option>
+        </select>
+        <button class="btn btn-ghost" onclick="resetSeating()">Reset Seating</button>
+      </div>
+    </div>
+
+    <div class="grid-3 section">
+      <div class="stat-card"><div class="stat-label">Tables</div><div class="stat-value" id="seating-tables">—</div><div class="stat-sub" id="seating-desc">—</div></div>
+      <div class="stat-card"><div class="stat-label">Guests</div><div class="stat-value" id="seating-guests">—</div><div class="stat-sub">Estimated attendance</div></div>
+      <div class="stat-card"><div class="stat-label">Seated</div><div class="stat-value" id="seating-seated-count" style="color:var(--green)">—</div><div class="stat-sub" id="seating-unseated-sub">— unseated</div></div>
+    </div>
+
+    <div class="seating-layout">
+      <div class="unseated-panel">
+        <div class="unseated-panel-title"><span>Unseated Parties</span><span id="unseated-count-badge">0</span></div>
+        <div id="unseated-list" ondragover="allowDrop(event)" ondrop="dropOnUnseated(event)"></div>
+      </div>
+
+      <div>
+        <div class="seating-canvas" id="seating-canvas">
+          <div class="seating-stage" id="seating-stage">Stage / Mandap</div>
+          <div class="table-grid" id="table-grid"></div>
+        </div>
+
+        <div style="margin-top:14px;font-family:Arial;font-size:12px;color:var(--text-muted);display:flex;gap:20px">
+          <span>🟡 Head / VIP Table</span>
+          <span>⚪ Family Table</span>
+          <span style="color:var(--green)">🟢 Full</span>
+          <span style="color:var(--burgundy)">Click a table to see &amp; edit who's seated</span>
+        </div>
+
+        <div class="table-detail-panel" id="table-detail-panel" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       VENDORS
+  ══════════════════════════════════════════════════════ -->
+  <section class="page" id="page-vendors">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Vendors</div>
+        <div class="page-subtitle">Track quotes, deposits, and status for each ceremony</div>
+      </div>
+      <button class="btn btn-primary" onclick="openAddVendor()">+ Add Vendor</button>
+    </div>
+
+    <div class="grid-4 section" id="vendor-kpis"></div>
+
+    <div class="card section">
+      <div class="card-header"><div class="card-title">All Vendors</div></div>
+      <div class="card-body" style="padding:0 20px" id="vendor-list"></div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       CHECKLIST
+  ══════════════════════════════════════════════════════ -->
+  <section class="page" id="page-checklist">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Wedding Checklist</div>
+        <div class="page-subtitle">Month-by-month tasks for Pali &amp; Pune</div>
+      </div>
+      <div style="font-family:Arial;font-size:13px;color:var(--text-muted)" id="checklist-progress-label"></div>
+    </div>
+
+    <div class="grid-3 section">
+      <div class="stat-card">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value" id="check-done" style="color:var(--green)">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Remaining</div>
+        <div class="stat-value" id="check-remaining" style="color:var(--orange)">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Progress</div>
+        <div class="stat-value" id="check-pct" style="font-size:22px">0%</div>
+        <div class="progress-bar-wrap" style="margin-top:8px">
+          <div class="progress-bar-fill safe" id="check-bar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body" id="checklist-body" style="padding:0 20px 16px"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ADD VENDOR MODAL -->
+<div class="modal-overlay" id="add-vendor-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Vendor</div>
+      <button class="modal-close" onclick="closeModal('add-vendor-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label">Vendor Name</label>
+        <input type="text" id="v-name" placeholder="e.g., Orchid Hotel, Studio XYZ">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Category</label>
+        <select id="v-cat">
+          <option>Venue</option>
+          <option>Catering</option>
+          <option>Photography / Videography</option>
+          <option>Decoration</option>
+          <option>Transportation</option>
+          <option>Music / Entertainment</option>
+          <option>Jewelry</option>
+          <option>Attire</option>
+          <option>Panditji / Officiant</option>
+          <option>Invitations</option>
+          <option>Miscellaneous</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Ceremony</label>
+        <select id="v-event">
+          <option>Wedding — Pali, Rajasthan</option>
+          <option>Reception — Pune</option>
+          <option>Engagement</option>
+          <option>Sangeet</option>
+          <option>All Events</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-row">
+          <label class="form-label">Quote Amount (₹)</label>
+          <input type="number" id="v-quote" placeholder="150000">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Deposit Paid (₹)</label>
+          <input type="number" id="v-deposit" placeholder="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Status</label>
+        <select id="v-status">
+          <option>Shortlisted</option>
+          <option>Quote Received</option>
+          <option>Booked — Deposit Paid</option>
+          <option>Fully Paid</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Notes</label>
+        <textarea id="v-notes" rows="2" placeholder="Contact, special requirements…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('add-vendor-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveVendor()">Save Vendor</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD GUEST MODAL -->
+<div class="modal-overlay" id="add-guest-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Guest / Family</div>
+      <button class="modal-close" onclick="closeModal('add-guest-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label">Name (person or family group)</label>
+        <input type="text" id="g-name" placeholder="e.g., Mehta Family">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Head count attending per ceremony</label>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" id="add-guest-event-grid"></div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Gift Amount (₹, optional)</label>
+        <input type="number" id="g-gift" placeholder="0">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('add-guest-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveGuest()">Save Guest</button>
+    </div>
+  </div>
+</div>
+
+<!-- SNACKBAR -->
+<div class="snackbar" id="snackbar"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════
+const EVENTS = [
+  { id:'engagement',   name:'Engagement',           date:'TBD',             location:'Pune, Maharashtra', guests:66,  budget:800000,  target:650000,  icon:'💍', color:'#8B1A2A', note:'Ring, saree, shopping, venue — Tapaswi covers all except transport/hotel' },
+  { id:'vyahi',        name:'Vyahi Bhojan',          date:'Jan 22/23, 2027', location:'Pune, Maharashtra', guests:63,  budget:300000,  target:200000,  icon:'🍽️', color:'#7A3010', note:'Pre-wedding formal family meal' },
+  { id:'devpratishtha',name:'Grahamak + Deo Pratishta',date:'Jan 21, 2027',  location:'Pune, Maharashtra', guests:79,  budget:500000,  target:350000,  icon:'🪔', color:'#5C6B00', note:'5 days prior to wedding — 23rd/24th leave from Pune' },
+  { id:'sangeet',      name:'Sangeet',               date:'Jan 24, 2027',    location:'Pune, Maharashtra', guests:100, budget:400000,  target:300000,  icon:'🎶', color:'#1A4D6B', note:'Music, dance, mehendi cocktail event' },
+  { id:'simant',       name:'Simant / Shrimant Puja',date:'Jan 25, 2027',    location:'Pali, Rajasthan',   guests:100, budget:200000,  target:150000,  icon:'🙏', color:'#4A0060', note:'26th morning Shrimant puja in Pali' },
+  { id:'marriage',     name:'Wedding Ceremony',       date:'Jan 26, 2027',   location:'Pali, Rajasthan',   guests:300, budget:4185000, target:2700000, icon:'🛕', color:'#570013', note:'Laxmi puja during wedding · Orchid Hotel Baner for reception guests' },
+  { id:'reception',    name:'Reception',              date:'Jan 30, 2027',   location:'Pune, Maharashtra', guests:364, budget:1000000, target:750000,  icon:'🎊', color:'#1B3A5C', note:'500 guests estimate · 1,200/person · Orchid Hotel Baner' },
+  { id:'laxmipuja',    name:'Laxmi Puja',             date:'Jan 26, 2027',   location:'Pali, Rajasthan',   guests:73,  budget:150000,  target:100000,  icon:'🌸', color:'#6B3A00', note:'During wedding ceremony' },
+  { id:'satyanarayan', name:'Satya Narayan Puja',     date:'Jan 28, 2027',   location:'Pali, Rajasthan',   guests:47,  budget:100000,  target:80000,   icon:'🕉️', color:'#2D5C1A', note:'28th — back to Pune' },
+];
+
+const BUDGET_SUMMARY = [
+  { category:'Engagement',                   estimated:800000,  target:650000,  tapaswi:650000,  remark:'All except hotel/transport by Tapaswi' },
+  { category:'Marriage (Pune)',              estimated:4185000, target:2700000, tapaswi:3085000, remark:'Davera covers airfare only' },
+  { category:'Reception',                    estimated:1000000, target:750000,  tapaswi:1000000, remark:'Jodhpur; only airfare+hotel by Tapaswi' },
+  { category:'Vyahi Bhojan + Rituals',       estimated:1200000, target:750000,  tapaswi:1200000, remark:'Shriman Puja + Deo Pratishta + Laxmi Puja + Mehendi + Cocktail' },
+  { category:'Honeymoon',                    estimated:300000,  target:250000,  tapaswi:300000,  remark:'Most tickets by points' },
+  { category:'Canada Return',                estimated:300000,  target:300000,  tapaswi:300000,  remark:'' },
+  { category:'Canada Home (1 yr)',           estimated:2700000, target:2700000, tapaswi:2700000, remark:'Family of 2 with vacations' },
+];
+
+const WEDDING_ITEMS = [
+  { cat:'Shopping',       item:'Mangalsutra + Other Gold', est:750000,  tapaswi:750000,  remark:'' },
+  { cat:'Shopping',       item:'Sarees (12 nos)',          est:120000,  tapaswi:120000,  remark:'10,000/saree × 12' },
+  { cat:'Shopping',       item:'Raghuraj Attire',          est:50000,   tapaswi:50000,   remark:'' },
+  { cat:'Shopping',       item:'Gifts',                    est:500000,  tapaswi:500000,  remark:'₹2k each for ~250 people' },
+  { cat:'Venue',          item:'Food',                     est:1100000, tapaswi:600000,  remark:'1,200/person × 500 ppl — Orchid Hotel Baner' },
+  { cat:'Venue',          item:'Decoration',               est:200000,  tapaswi:200000,  remark:'' },
+  { cat:'Venue',          item:'Guruji',                   est:50000,   tapaswi:50000,   remark:'' },
+  { cat:'Venue',          item:'Guruji Misc.',             est:15000,   tapaswi:15000,   remark:'Puja products + reps' },
+  { cat:'Venue',          item:'Venue Contract (Rent)',    est:100000,  tapaswi:100000,  remark:'' },
+  { cat:'Transportation', item:'Hotel Accommodation',      est:540000,  tapaswi:540000,  remark:'30 rooms × 3 days × ₹6,000' },
+  { cat:'Transportation', item:'Airfare / Train / Taxi',   est:600000,  tapaswi:0,       remark:'By Davera family' },
+  { cat:'Festivity',      item:'Photography / Videography',est:150000, tapaswi:150000,  remark:'' },
+  { cat:'Festivity',      item:'Invitation Cards',         est:10000,   tapaswi:10000,   remark:'' },
+];
+
+const ENGAGEMENT_ITEMS = [
+  { cat:'Shopping',       item:'Ring',                      raj:250000, pune:250000, tapaswi:250000, remark:'' },
+  { cat:'Shopping',       item:'Saree',                     raj:50000,  pune:50000,  tapaswi:50000,  remark:'' },
+  { cat:'Shopping',       item:'Raghuraj Attire',           raj:20000,  pune:20000,  tapaswi:0,      remark:'' },
+  { cat:'Shopping',       item:'Gifts',                     raj:40000,  pune:40000,  tapaswi:40000,  remark:'₹2k × 20 people' },
+  { cat:'Venue',          item:'Food',                      raj:180000, pune:225000, tapaswi:225000, remark:'1,500/person × 150 ppl' },
+  { cat:'Venue',          item:'Decoration',                raj:100000, pune:100000, tapaswi:100000, remark:'' },
+  { cat:'Venue',          item:'Guruji',                    raj:20000,  pune:20000,  tapaswi:20000,  remark:'' },
+  { cat:'Venue',          item:'Guruji Misc.',              raj:15000,  pune:15000,  tapaswi:15000,  remark:'Puja products + reps' },
+  { cat:'Venue',          item:'Venue Contract (Rent)',     raj:30000,  pune:30000,  tapaswi:30000,  remark:'' },
+  { cat:'Transportation', item:'Hotel Accommodation',       raj:120000, pune:80000,  tapaswi:0,      remark:'15 rooms × ₹8,000' },
+  { cat:'Transportation', item:'Airfare / Taxi',            raj:300000, pune:100000, tapaswi:0,      remark:'' },
+  { cat:'Festivity',      item:'Photography / Videography', raj:75000,  pune:75000,  tapaswi:75000,  remark:'' },
+  { cat:'Festivity',      item:'Invitation Cards',          raj:5000,   pune:5000,   tapaswi:5000,   remark:'' },
+];
+
+// Sample guest list (top guests from the file + aggregates)
+const GUESTS = [
+  { name:'Shree Guruji', eng:2, vyahi:0, dev:4, sang:2, sim:2, mar:2, rec:0, lax:1, sat:1, gift:15000 },
+  { name:'Nandkishor Tapaswi', eng:1, vyahi:2, dev:2, sang:2, sim:2, mar:2, rec:3, lax:3, sat:3, gift:50000 },
+  { name:'Deepak Tapaswi', eng:2, vyahi:2, dev:2, sang:2, sim:2, mar:2, rec:2, lax:2, sat:2, gift:20000 },
+  { name:'Chaitanya Tapaswi', eng:2, vyahi:2, dev:2, sang:2, sim:2, mar:2, rec:2, lax:2, sat:2, gift:20000 },
+  { name:'Himani Kher', eng:0, vyahi:3, dev:3, sang:3, sim:3, mar:3, rec:3, lax:3, sat:3, gift:25000 },
+  { name:'Baba Kshirsagar', eng:2, vyahi:2, dev:2, sang:2, sim:2, mar:2, rec:2, lax:2, sat:2, gift:15000 },
+  { name:'Girija Bhagwat', eng:4, vyahi:3, dev:3, sang:3, sim:3, mar:3, rec:3, lax:3, sat:3, gift:20000 },
+  { name:'Padmaja Joshi', eng:4, vyahi:3, dev:3, sang:3, sim:3, mar:3, rec:3, lax:3, sat:3, gift:20000 },
+  { name:'Tanuja Javadekar', eng:3, vyahi:3, dev:3, sang:3, sim:3, mar:3, rec:3, lax:3, sat:3, gift:20000 },
+  { name:'Tai Chandvaskar', eng:2, vyahi:2, dev:2, sang:2, sim:2, mar:2, rec:2, lax:2, sat:2, gift:15000 },
+  { name:'Rajan Chandvaskar', eng:3, vyahi:3, dev:3, sang:3, sim:3, mar:3, rec:3, lax:3, sat:3, gift:20000 },
+  { name:'Shubhangi Sadalgi', eng:4, vyahi:4, dev:4, sang:4, sim:4, mar:4, rec:4, lax:4, sat:4, gift:25000 },
+  { name:'Vivek Khadadkar', eng:2, vyahi:2, dev:2, sang:2, sim:2, mar:2, rec:2, lax:2, sat:2, gift:15000 },
+  { name:'Madhura Kulkarni', eng:2, vyahi:2, dev:2, sang:2, sim:2, mar:2, rec:2, lax:2, sat:2, gift:15000 },
+  { name:'Vandana Unde', eng:2, vyahi:2, dev:2, sang:2, sim:2, mar:2, rec:2, lax:2, sat:2, gift:15000 },
+  { name:'Ameya Unde', eng:2, vyahi:2, dev:2, sang:2, sim:2, mar:2, rec:2, lax:0, sat:0, gift:15000 },
+  { name:'Vikas Khaladkar', eng:0, vyahi:2, dev:2, sang:2, sim:2, mar:2, rec:2, lax:0, sat:0, gift:15000 },
+  { name:'Leena Manzire', eng:0, vyahi:0, dev:0, sang:0, sim:0, mar:0, rec:3, lax:0, sat:0, gift:15000 },
+  { name:'Rajashree', eng:0, vyahi:0, dev:0, sang:0, sim:0, mar:0, rec:2, lax:0, sat:0, gift:0 },
+  { name:'Meena Kulkarni', eng:0, vyahi:0, dev:0, sang:0, sim:0, mar:0, rec:2, lax:0, sat:0, gift:0 },
+  { name:'Bhau Dada Kshirsagar', eng:0, vyahi:0, dev:0, sang:0, sim:0, mar:0, rec:2, lax:0, sat:0, gift:0 },
+  { name:'Prakash Kshirsagar', eng:0, vyahi:0, dev:0, sang:0, sim:0, mar:0, rec:2, lax:0, sat:0, gift:0 },
+  { name:'Himanshu Joshi', eng:0, vyahi:0, dev:0, sang:0, sim:0, mar:0, rec:2, lax:0, sat:0, gift:0 },
+  { name:'Baba Bhagwat', eng:0, vyahi:0, dev:0, sang:0, sim:0, mar:0, rec:0, lax:0, sat:0, gift:2500 },
+  { name:'Prasad + Prasanna', eng:0, vyahi:0, dev:0, sang:0, sim:0, mar:0, rec:2, lax:0, sat:0, gift:2500 },
+  { name:'Rohan Patwardhan', eng:0, vyahi:0, dev:0, sang:0, sim:0, mar:0, rec:2, lax:0, sat:0, gift:0 },
+  { name:'Suvarna', eng:0, vyahi:0, dev:0, sang:0, sim:0, mar:0, rec:0, lax:1, sat:1, gift:1000 },
+  { name:'Pournima', eng:0, vyahi:0, dev:0, sang:0, sim:0, mar:0, rec:0, lax:1, sat:1, gift:1000 },
+  { name:'Sangitta', eng:0, vyahi:1, dev:1, sang:1, sim:1, mar:1, rec:0, lax:1, sat:1, gift:10000 },
+  { name:'Yashoda Pujari', eng:0, vyahi:1, dev:1, sang:1, sim:1, mar:1, rec:0, lax:1, sat:1, gift:10000 },
+  { name:'Raghuraj\'s Friends (group)', eng:5, vyahi:5, dev:0, sang:5, sim:5, mar:5, rec:15, lax:5, sat:0, gift:0 },
+];
+
+// Guests added via the "+ Add Guest" form, persisted separately so the hardcoded list above stays intact
+let extraGuests = [];
+
+// Vendors
+let vendors = [
+  { name:'Orchid Hotel Baner', cat:'Venue', event:'Reception — Pune', quote:1100000, deposit:100000, status:'Booked — Deposit Paid', notes:'500 people @ ₹1,200/person for food + rent' },
+  { name:'Panditji (Guruji)', cat:'Panditji / Officiant', event:'Wedding — Pali, Rajasthan', quote:65000, deposit:20000, status:'Booked — Deposit Paid', notes:'₹50k fee + ₹15k misc puja products' },
+  { name:'Photography Studio', cat:'Photography / Videography', event:'All Events', quote:150000, deposit:0, status:'Shortlisted', notes:'Full wedding coverage' },
+  { name:'Decoration Vendor', cat:'Decoration', event:'Wedding — Pali, Rajasthan', quote:200000, deposit:0, status:'Quote Received', notes:'Mandap + reception decor' },
+  { name:'Jeweller (Gold)', cat:'Jewelry', event:'Wedding — Pali, Rajasthan', quote:750000, deposit:750000, status:'Fully Paid', notes:'Mangalsutra + gold sets' },
+  { name:'Caterer — Engagement', cat:'Catering', event:'Engagement', quote:225000, deposit:0, status:'Shortlisted', notes:'150 ppl @ ₹1,500' },
+  { name:'Travel Agent', cat:'Transportation', event:'All Events', quote:600000, deposit:0, status:'Quote Received', notes:'Airfare/train/taxi for entire party' },
+];
+
+// Checklist
+let checklist = [
+  { section:'Now — Jun 2026',   task:'Finalise wedding date: Jan 26, 2027',          done:true },
+  { section:'Now — Jun 2026',   task:'Book Pali venue (mandap/grounds)',               done:true },
+  { section:'Now — Jun 2026',   task:'Book Orchid Hotel Baner for reception',          done:false },
+  { section:'Now — Jun 2026',   task:'Confirm Panditji (Guruji) and deposit',          done:true },
+  { section:'Now — Jun 2026',   task:'Purchase Mangalsutra + Gold sets',               done:true },
+  { section:'Jul–Aug 2026',     task:'Finalise guest list & get counts per event',     done:false },
+  { section:'Jul–Aug 2026',     task:'Order wedding invitations (printing)',           done:false },
+  { section:'Jul–Aug 2026',     task:'Book photographer / videographer',              done:false },
+  { section:'Jul–Aug 2026',     task:'Book decoration vendor — mandap + reception',   done:false },
+  { section:'Jul–Aug 2026',     task:'Finalise Raghuraj attire (sherwani)',            done:false },
+  { section:'Sep–Oct 2026',     task:'Send save the dates / invitations',             done:false },
+  { section:'Sep–Oct 2026',     task:'Confirm hotel blocks (30 rooms × 3 nights)',    done:false },
+  { section:'Sep–Oct 2026',     task:'Book airfare / trains for family',              done:false },
+  { section:'Sep–Oct 2026',     task:'Finalise mehndi artist for sangeet/mehendi',    done:false },
+  { section:'Sep–Oct 2026',     task:'Plan Sangeet programme & performances',         done:false },
+  { section:'Nov 2026',         task:'Final headcount per event',                     done:false },
+  { section:'Nov 2026',         task:'Finalise caterer menus',                        done:false },
+  { section:'Nov 2026',         task:'Buy sarees (12 nos.)',                          done:false },
+  { section:'Nov 2026',         task:'Prepare gift envelopes (2k × 20 ppl)',          done:false },
+  { section:'Dec 2026',         task:'Final seating chart — wedding & reception',     done:false },
+  { section:'Dec 2026',         task:'Confirm all vendor payment schedules',          done:false },
+  { section:'Dec 2026',         task:'Plan Vyahi Bhojan menu & guests',               done:false },
+  { section:'Jan 2027 — Week of',task:'Arrive Pali by Jan 21 (5 days before wedding)',done:false },
+  { section:'Jan 2027 — Week of',task:'Grahamak + Deo Pratishta — Jan 21',           done:false },
+  { section:'Jan 2027 — Week of',task:'Vyahi Bhojan + Sangeet — Jan 22–24',          done:false },
+  { section:'Jan 2027 — Week of',task:'Shrimant Puja — Jan 25 (morning)',            done:false },
+  { section:'Jan 2027 — Week of',task:'WEDDING DAY — Jan 26, Pali 🛕',              done:false },
+  { section:'Jan 2027 — Week of',task:'Laxmi Puja during ceremony — Jan 26',         done:false },
+  { section:'Post-Wedding',     task:'Satya Narayan Puja — Jan 28',                  done:false },
+  { section:'Post-Wedding',     task:'Reception party — Jan 30, Pune 🎊',            done:false },
+  { section:'Post-Wedding',     task:'Thank you notes / return gifts',               done:false },
+  { section:'Post-Wedding',     task:'Honeymoon travel',                             done:false },
+];
+
+// ═══════════════════════════════════════════════
+//  NAV
+// ═══════════════════════════════════════════════
+function navigate(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick').includes("'" + id + "'")) n.classList.add('active');
+  });
+  if (id === 'seating') renderSeating();
+}
+
+function switchTab(el, tabId) {
+  el.closest('.tabs').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const container = el.closest('.page') || document.body;
+  container.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+}
+
+// ═══════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════
+function fmt(n) {
+  if (!n) return '—';
+  return '₹' + n.toLocaleString('en-IN');
+}
+function pct(spent, total) {
+  if (!total) return 0;
+  return Math.round((spent / total) * 100);
+}
+function showSnack(msg) {
+  const s = document.getElementById('snackbar');
+  s.textContent = msg;
+  s.classList.add('show');
+  setTimeout(() => s.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════════════════════
+//  LOCAL PERSISTENCE (saves your edits in this browser)
+// ═══════════════════════════════════════════════
+const LS_PREFIX = 'raghurajWedding_';
+function saveLS(key, val) { try { localStorage.setItem(LS_PREFIX + key, JSON.stringify(val)); } catch (e) {} }
+function loadLS(key, fallback) {
+  try { const v = localStorage.getItem(LS_PREFIX + key); return v ? JSON.parse(v) : fallback; }
+  catch (e) { return fallback; }
+}
+
+// ═══════════════════════════════════════════════
+//  COUNTDOWN
+// ═══════════════════════════════════════════════
+function initCountdown() {
+  const weddingDate = new Date('2027-01-26T00:00:00');
+  const today = new Date();
+  const diff = Math.ceil((weddingDate - today) / 86400000);
+  document.getElementById('days-count').textContent = diff > 0 ? diff : 0;
+  document.getElementById('today-date').textContent = today.toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+}
+
+// ═══════════════════════════════════════════════
+//  DASHBOARD
+// ═══════════════════════════════════════════════
+function renderDashboard() {
+  // Budget overview list
+  const bEl = document.getElementById('budget-overview-list');
+  const items = BUDGET_SUMMARY.slice(0,4);
+  bEl.innerHTML = items.map(b => {
+    const p = pct(b.estimated, b.target);
+    const over = p > 100;
+    return `<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span style="font-family:Arial;font-size:12px;color:var(--text)">${b.category}</span>
+        <span style="font-family:Arial;font-size:12px;color:${over?'var(--red)':'var(--text-muted)'}">${fmt(b.estimated)}</span>
+      </div>
+      <div class="progress-bar-wrap" style="height:6px">
+        <div class="progress-bar-fill ${over?'over':''}" style="width:${Math.min(p,100)}%"></div>
+      </div>
+      <div style="font-family:Arial;font-size:10px;color:var(--text-muted);margin-top:2px">Target: ${fmt(b.target)} · ${over?'<span style=color:var(--red)>+'+pct(b.estimated-b.target,b.target)+'% over</span>':'on track'}</div>
+    </div>`;
+  }).join('');
+
+  // Upcoming tasks
+  const pending = checklist.filter(c => !c.done).slice(0, 6);
+  document.getElementById('upcoming-tasks').innerHTML = pending.map(t =>
+    `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--cream-dark);font-family:Arial;font-size:13px">
+      <span style="color:var(--gold);font-size:14px">○</span>
+      <div>
+        <div>${t.task}</div>
+        <div style="font-size:11px;color:var(--text-muted)">${t.section}</div>
+      </div>
+    </div>`
+  ).join('') + `<div style="padding-top:10px;font-family:Arial;font-size:12px;color:var(--text-muted);">${checklist.filter(c=>!c.done).length} tasks remaining</div>`;
+
+  // Mini event grid
+  document.getElementById('mini-events').innerHTML = EVENTS.map(e =>
+    `<div onclick="navigate('events')" style="background:${e.color};border-radius:8px;padding:12px 14px;cursor:pointer;transition:opacity 0.15s;color:white" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+      <div style="font-size:20px;margin-bottom:4px">${e.icon}</div>
+      <div style="font-size:12px;font-weight:bold;color:#FFE4A0">${e.name}</div>
+      <div style="font-family:Arial;font-size:10px;color:rgba(255,255,255,0.65);margin-top:2px">${e.date}</div>
+      <div style="font-family:Arial;font-size:10px;color:rgba(255,255,255,0.5)">${e.guests} guests</div>
+    </div>`
+  ).join('');
+}
+
+// ═══════════════════════════════════════════════
+//  EVENTS
+// ═══════════════════════════════════════════════
+function renderEvents() {
+  document.getElementById('events-grid').innerHTML = EVENTS.map((e, i) => {
+    const p = pct(e.estimated, e.target);
+    return `<div class="event-card">
+      <div class="event-card-top" style="background:${e.color}">
+        <div class="event-num">Ceremony ${i+1} of 9</div>
+        <div class="event-name-big">${e.icon} ${e.name}</div>
+        <div class="event-date-big">📅 ${e.date}</div>
+      </div>
+      <div class="event-card-body">
+        <div class="event-meta">📍 ${e.location}</div>
+        <div class="event-meta">👥 ~${e.guests} guests</div>
+        <div style="font-family:Arial;font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.5">${e.note}</div>
+        <div class="event-budget-line">
+          <div class="event-budget-amt">${fmt(e.budget)}</div>
+          <div class="event-budget-target">Target: ${fmt(e.target)}</div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill ${e.budget > e.target ? 'over' : ''}" style="width:${Math.min(pct(e.budget, e.target),100)}%"></div>
+        </div>
+        <div style="font-family:Arial;font-size:11px;color:var(--text-muted);margin-top:4px">${pct(e.budget,e.target)}% of target</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+//  BUDGET
+// ═══════════════════════════════════════════════
+function renderBudget() {
+  // Summary table
+  const tbody = document.getElementById('budget-summary-body');
+  tbody.innerHTML = BUDGET_SUMMARY.map(b => {
+    const p = pct(b.estimated, b.target);
+    const over = b.estimated > b.target;
+    const diff = b.estimated - b.target;
+    return `<tr>
+      <td style="padding-left:20px">
+        <div class="category-name">${b.category}</div>
+        <div class="category-sub">${b.remark}</div>
+      </td>
+      <td>${fmt(b.estimated)}</td>
+      <td style="color:var(--green)">${fmt(b.target)}</td>
+      <td style="color:var(--gold)">${fmt(b.tapaswi)}</td>
+      <td>
+        <div class="progress-bar-wrap" style="height:6px;margin-top:0">
+          <div class="progress-bar-fill ${over?'over':''}" style="width:${Math.min(p,100)}%"></div>
+        </div>
+        <div style="font-size:10px;color:${over?'var(--red)':'var(--text-muted)'};margin-top:2px">${p}%${over?' (+'+fmt(diff)+')':''}</div>
+      </td>
+      <td style="padding-right:20px">
+        <span class="badge ${over?'badge-red':'badge-green'}">${over?'Over':'On track'}</span>
+      </td>
+    </tr>`;
+  }).join('') +
+  `<tr class="budget-total-row">
+    <td style="padding-left:20px">GRAND TOTAL</td>
+    <td>₹98,00,000</td>
+    <td style="color:var(--green)">₹81,00,000</td>
+    <td style="color:var(--gold)">₹80,00,000+</td>
+    <td></td>
+    <td style="padding-right:20px"><span class="badge badge-orange">+20.9% over</span></td>
+  </tr>`;
+
+  // Wedding detail
+  document.getElementById('wedding-detail-body').innerHTML = WEDDING_ITEMS.map(w =>
+    `<tr>
+      <td style="padding-left:20px"><span class="badge badge-burgundy">${w.cat}</span></td>
+      <td>${w.item}</td>
+      <td>${fmt(w.est)}</td>
+      <td style="padding-right:20px;color:${w.tapaswi===0?'var(--text-muted)':'var(--gold)'}">${w.tapaswi===0?'— By Davera':fmt(w.tapaswi)}</td>
+      <td style="padding-right:20px;font-size:12px;color:var(--text-muted)">${w.remark}</td>
+    </tr>`
+  ).join('');
+
+  // Engagement detail
+  document.getElementById('engagement-detail-body').innerHTML = ENGAGEMENT_ITEMS.map(e =>
+    `<tr>
+      <td style="padding-left:20px"><span class="badge badge-burgundy">${e.cat}</span></td>
+      <td>${e.item}</td>
+      <td>${fmt(e.raj)}</td>
+      <td>${fmt(e.pune)}</td>
+      <td style="padding-right:20px;color:var(--gold)">${e.tapaswi===0?'—':fmt(e.tapaswi)}</td>
+      <td style="padding-right:20px;font-size:12px;color:var(--text-muted)">${e.remark}</td>
+    </tr>`
+  ).join('');
+
+  renderBudgetDonut();
+}
+
+function renderBudgetDonut() {
+  const total = BUDGET_SUMMARY.reduce((s,b) => s + b.estimated, 0);
+  const colors = ['#570013','#C4973A','#2D7A4F','#1A4D6B','#D4730A','#8B1A2A','#4A0060'];
+  const r = 60, circ = 2 * Math.PI * r;
+  let cumulative = 0;
+  const arcs = BUDGET_SUMMARY.map((b, i) => {
+    const frac = b.estimated / total;
+    const dash = frac * circ;
+    const offset = -cumulative * circ;
+    cumulative += frac;
+    return `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${colors[i % colors.length]}" stroke-width="24" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${offset}" transform="rotate(-90 80 80)"/>`;
+  }).join('');
+
+  document.getElementById('budget-donut-wrap').innerHTML = `
+    <div class="donut-wrap">
+      <svg class="donut-svg" width="160" height="160" viewBox="0 0 160 160">
+        ${arcs}
+        <circle cx="80" cy="80" r="48" fill="var(--white)"/>
+      </svg>
+      <div class="donut-legend">
+        ${BUDGET_SUMMARY.map((b, i) => `<div class="legend-item">
+          <span class="legend-dot" style="background:${colors[i % colors.length]}"></span>
+          <span>${b.category}</span>
+          <span style="margin-left:auto;color:var(--text-muted)">${Math.round(b.estimated / total * 100)}%</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════
+//  GUESTS
+// ═══════════════════════════════════════════════
+const EVENT_KEYS = ['eng','vyahi','dev','sang','sim','mar','rec','lax','sat'];
+const EVENT_LABELS = ['Eng.','Vyahi','Dev.','Sangeet','Simant','Marriage','Reception','Laxmi','Satya N.'];
+const EVENT_TOTALS = [66,63,79,100,100,300,364,73,47];
+
+function renderGuests(filter='') {
+  document.getElementById('guests-subtitle').textContent = `${GUESTS.length} contacts · Attendance across 9 ceremonies`;
+
+  // Chips
+  document.getElementById('event-attendance-chips').innerHTML = EVENT_LABELS.map((l, i) =>
+    `<div style="background:var(--white);border:1px solid var(--border);border-radius:99px;padding:5px 14px;font-family:Arial;font-size:12px;display:flex;align-items:center;gap:8px">
+      <span style="color:var(--burgundy);font-weight:bold">${l}</span>
+      <span style="color:var(--text-muted)">${EVENT_TOTALS[i]} guests</span>
+    </div>`
+  ).join('');
+
+  const rows = GUESTS.filter(g => !filter || g.name.toLowerCase().includes(filter.toLowerCase()));
+  document.getElementById('guest-table-body').innerHTML = rows.map(g =>
+    `<tr>
+      <td style="padding-left:16px;font-weight:bold;color:var(--text)">${g.name}</td>
+      ${EVENT_KEYS.map(k => `<td><span class="${g[k]>0?'event-dot dot-yes':'event-dot dot-no'}">${g[k]||'—'}</span></td>`).join('')}
+      <td style="padding-right:16px;font-family:Arial;color:${g.gift?'var(--gold)':'var(--text-muted)'}">${g.gift?fmt(g.gift):'—'}</td>
+    </tr>`
+  ).join('') || `<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted);font-family:Arial">No guests found</td></tr>`;
+}
+
+function filterGuests() {
+  renderGuests(document.getElementById('guest-search').value);
+}
+
+function openAddGuest() {
+  document.getElementById('add-guest-event-grid').innerHTML = EVENT_KEYS.map((k, i) => `
+    <div>
+      <label class="form-label" style="margin-bottom:3px">${EVENT_LABELS[i]}</label>
+      <input type="number" min="0" id="g-count-${k}" value="0" style="width:100%">
+    </div>`).join('');
+  document.getElementById('g-name').value = '';
+  document.getElementById('g-gift').value = '';
+  document.getElementById('add-guest-modal').classList.add('open');
+}
+
+function saveGuest() {
+  const name = document.getElementById('g-name').value.trim();
+  if (!name) { showSnack('Please enter a name'); return; }
+  const guest = { name, gift: parseInt(document.getElementById('g-gift').value) || 0 };
+  EVENT_KEYS.forEach(k => guest[k] = parseInt(document.getElementById('g-count-' + k).value) || 0);
+  GUESTS.push(guest);
+  extraGuests.push(guest);
+  saveLS('extraGuests', extraGuests);
+  closeModal('add-guest-modal');
+  renderGuests(document.getElementById('guest-search').value);
+  showSnack('Guest added ✓');
+}
+
+// ═══════════════════════════════════════════════
+//  SEATING (drag & drop)
+// ═══════════════════════════════════════════════
+const SEATING_CONFIG = {
+  reception: {
+    key: 'rec', tables: 37, guestsTotal: 364,
+    desc: '37 round tables × 10 pax + head table', stage: 'Stage & Dance Floor',
+    labels: ['Couple & Parents','Tapaswi Family','Davera Family','Close Friends','Kshirsagar','Bhagwat Family','Joshi Family','Javadekar','Chandvaskar','Sadalgi Fam','Khaladkar Fam','Kulkarni Fam','Unde Family','Bhojan Group','Raghuraj Friends','Groom Side','Bride College','Pune Guests A','Pune Guests B','Pune Guests C','Pune Guests D','Jodhpur Grp A','Jodhpur Grp B','Elderly Care','Kids Table','Vendor Crew','Out-of-Town','Work Frnds Gr','Miscellaneous','Reserve A','Reserve B','Reserve C','Reserve D','Reserve E','Reserve F','Reserve G','Reserve H'],
+  },
+  marriage: {
+    key: 'mar', tables: 30, guestsTotal: 300,
+    desc: '30 tables · Mandap + seating', stage: 'Mandap — Pali, Rajasthan',
+    labels: Array.from({length:30},(_,i)=>`Table ${i+1}`),
+  },
+  sangeet: {
+    key: 'sang', tables: 10, guestsTotal: 100,
+    desc: 'Flexible seating + standing area', stage: 'Performance Stage',
+    labels: Array.from({length:10},(_,i)=>i===0?'Performance Row':`Table ${i}`),
+  },
+};
+
+// { reception: { guestIndex: tableNumber }, marriage: {...}, sangeet: {...} }
+let seatingAssignments = { reception:{}, marriage:{}, sangeet:{} };
+let draggedGuestIdx = null;
+let openTableInfo = null; // {ev, tableIdx, label, cap}
+
+function tableCapacity(ev, idx) {
+  if (ev === 'sangeet') return idx === 0 ? 20 : 10;
+  return idx === 0 ? 12 : 10;
+}
+
+function renderSeating() {
+  const ev = document.getElementById('seating-event-select').value;
+  const cfg = SEATING_CONFIG[ev];
+  const assign = seatingAssignments[ev];
+
+  document.getElementById('seating-tables').textContent = cfg.tables;
+  document.getElementById('seating-guests').textContent = cfg.guestsTotal;
+  document.getElementById('seating-desc').textContent = cfg.desc;
+  document.getElementById('seating-stage').textContent = cfg.stage;
+
+  const eligible = GUESTS.map((g, i) => ({ i, g })).filter(x => (x.g[cfg.key] || 0) > 0);
+  const unseated = eligible.filter(x => assign[x.i] === undefined);
+  const totalCount = eligible.reduce((s, x) => s + x.g[cfg.key], 0);
+  const seatedCount = eligible.filter(x => assign[x.i] !== undefined).reduce((s, x) => s + x.g[cfg.key], 0);
+
+  document.getElementById('seating-seated-count').textContent = seatedCount;
+  document.getElementById('seating-unseated-sub').textContent = `${totalCount - seatedCount} unseated of ${totalCount}`;
+  document.getElementById('unseated-count-badge').textContent = unseated.length;
+
+  document.getElementById('unseated-list').innerHTML = unseated.length
+    ? unseated.map(x => `<div class="guest-chip" draggable="true" ondragstart="dragStartGuest(event,${x.i})">
+        <span class="chip-name">${x.g.name}</span>
+        <span class="chip-size">${x.g[cfg.key]}</span>
+      </div>`).join('')
+    : `<div class="unseated-empty">All parties seated 🎉</div>`;
+
+  document.getElementById('table-grid').innerHTML = cfg.labels.map((l, idx) => {
+    const cap = tableCapacity(ev, idx);
+    const seatedHere = eligible.filter(x => assign[x.i] === idx + 1);
+    const count = seatedHere.reduce((s, x) => s + x.g[cfg.key], 0);
+    const full = count >= cap;
+    const safeLabel = l.replace(/'/g, "\\'");
+    return `<div class="table-circle ${idx===0?'head-table':''} ${full?'full':''}"
+      ondragover="allowDrop(event)"
+      ondragenter="this.classList.add('drag-over')"
+      ondragleave="this.classList.remove('drag-over')"
+      ondrop="dropOnTable(event,'${ev}',${idx+1},${cap})"
+      onclick="openTableDetail('${ev}',${idx+1},'${safeLabel}',${cap})">
+      <div class="t-num">T-${idx+1}</div>
+      <div class="t-count">${count}/${cap}</div>
+      <div class="t-label">${l}</div>
+      ${idx===0?'<div class="t-gold">★ VIP</div>':''}
+    </div>`;
+  }).join('');
+
+  if (openTableInfo && openTableInfo.ev === ev) {
+    openTableDetail(ev, openTableInfo.tableIdx, openTableInfo.label, openTableInfo.cap);
+  } else {
+    document.getElementById('table-detail-panel').style.display = 'none';
+  }
+}
+
+function dragStartGuest(e, idx) {
+  draggedGuestIdx = idx;
+  e.dataTransfer.effectAllowed = 'move';
+}
+
+function allowDrop(e) { e.preventDefault(); }
+
+function dropOnTable(e, ev, tableIdx, cap) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (draggedGuestIdx === null) return;
+  const cfg = SEATING_CONFIG[ev];
+  const g = GUESTS[draggedGuestIdx];
+  const size = g[cfg.key] || 0;
+  if (!size) { draggedGuestIdx = null; return; }
+
+  const assign = seatingAssignments[ev];
+  const currentCount = Object.keys(assign)
+    .filter(k => assign[k] === tableIdx)
+    .reduce((s, k) => s + GUESTS[k][cfg.key], 0);
+
+  if (currentCount + size > cap) {
+    showSnack(`Table ${tableIdx} only has room for ${cap - currentCount} more — "${g.name}" needs ${size} seats`);
+    draggedGuestIdx = null;
+    return;
+  }
+
+  assign[draggedGuestIdx] = tableIdx;
+  draggedGuestIdx = null;
+  saveLS('seating', seatingAssignments);
+  renderSeating();
+  showSnack(`Seated "${g.name}" at Table ${tableIdx}`);
+}
+
+function dropOnUnseated(e) {
+  e.preventDefault();
+  if (draggedGuestIdx === null) return;
+  const ev = document.getElementById('seating-event-select').value;
+  delete seatingAssignments[ev][draggedGuestIdx];
+  draggedGuestIdx = null;
+  saveLS('seating', seatingAssignments);
+  renderSeating();
+}
+
+function openTableDetail(ev, tableIdx, label, cap) {
+  openTableInfo = { ev, tableIdx, label, cap };
+  const cfg = SEATING_CONFIG[ev];
+  const assign = seatingAssignments[ev];
+  const seatedIdxs = Object.keys(assign).filter(k => assign[k] === tableIdx).map(Number);
+  const count = seatedIdxs.reduce((s, i) => s + GUESTS[i][cfg.key], 0);
+  const panel = document.getElementById('table-detail-panel');
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="font-size:15px;color:var(--burgundy)">Table ${tableIdx} — ${label}
+        <span style="font-family:Arial;font-size:12px;color:var(--text-muted)">(${count}/${cap} seats)</span>
+      </div>
+      <button class="modal-close" onclick="closeTableDetail()">✕</button>
+    </div>
+    <div>${seatedIdxs.length
+      ? seatedIdxs.map(i => `<span class="table-detail-guest">${GUESTS[i].name}
+          <span style="color:var(--text-muted)">(${GUESTS[i][cfg.key]})</span>
+          <button onclick="unseatGuest('${ev}',${i})">✕</button>
+        </span>`).join('')
+      : `<div style="font-family:Arial;font-size:12px;color:var(--text-muted)">No one seated here yet — drag a party from the left panel.</div>`
+    }</div>`;
+}
+
+function closeTableDetail() {
+  openTableInfo = null;
+  document.getElementById('table-detail-panel').style.display = 'none';
+}
+
+function unseatGuest(ev, idx) {
+  delete seatingAssignments[ev][idx];
+  saveLS('seating', seatingAssignments);
+  renderSeating();
+}
+
+function resetSeating() {
+  const ev = document.getElementById('seating-event-select').value;
+  seatingAssignments[ev] = {};
+  openTableInfo = null;
+  saveLS('seating', seatingAssignments);
+  renderSeating();
+  showSnack('Seating reset for this ceremony');
+}
+
+// ═══════════════════════════════════════════════
+//  VENDORS
+// ═══════════════════════════════════════════════
+function renderVendors() {
+  const booked = vendors.filter(v => v.status.includes('Booked') || v.status.includes('Fully')).length;
+  const totalQuote = vendors.reduce((s,v) => s + v.quote, 0);
+  const totalDeposit = vendors.reduce((s,v) => s + v.deposit, 0);
+
+  document.getElementById('vendor-kpis').innerHTML = `
+    <div class="stat-card"><div class="stat-label">Total Vendors</div><div class="stat-value">${vendors.length}</div></div>
+    <div class="stat-card"><div class="stat-label">Booked / Paid</div><div class="stat-value" style="color:var(--green)">${booked}</div></div>
+    <div class="stat-card"><div class="stat-label">Total Quoted</div><div class="stat-value" style="font-size:18px">${fmt(totalQuote)}</div></div>
+    <div class="stat-card"><div class="stat-label">Deposits Paid</div><div class="stat-value" style="font-size:18px;color:var(--orange)">${fmt(totalDeposit)}</div></div>
+  `;
+
+  document.getElementById('vendor-list').innerHTML = vendors.map((v, i) => {
+    const statusColor = v.status.includes('Fully') ? 'badge-green' : v.status.includes('Booked') ? 'badge-gold' : v.status === 'Quote Received' ? 'badge-orange' : 'badge-gray';
+    const remaining = v.quote - v.deposit;
+    return `<div class="vendor-row">
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="vendor-name">${v.name}</div>
+          <span class="badge ${statusColor}">${v.status}</span>
+        </div>
+        <div class="vendor-meta">${v.cat} · ${v.event}</div>
+        ${v.notes ? `<div style="font-family:Arial;font-size:11px;color:var(--text-muted);margin-top:2px">${v.notes}</div>` : ''}
+      </div>
+      <div style="text-align:right;min-width:140px">
+        <div class="vendor-amount">${fmt(v.quote)}</div>
+        <div class="vendor-amount-sub" style="color:${v.deposit?'var(--green)':'var(--text-muted)'}">Deposit: ${v.deposit?fmt(v.deposit):'Not paid'}</div>
+        <div class="vendor-amount-sub" style="color:${remaining>0?'var(--orange)':'var(--text-muted)'}">Balance: ${fmt(remaining)}</div>
+      </div>
+    </div>`;
+  }).join('') || `<div style="padding:24px;text-align:center;font-family:Arial;color:var(--text-muted)">No vendors yet — add your first one above</div>`;
+}
+
+function openAddVendor() {
+  document.getElementById('add-vendor-modal').classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+function saveVendor() {
+  const name = document.getElementById('v-name').value.trim();
+  if (!name) { showSnack('Please enter a vendor name'); return; }
+  vendors.push({
+    name, cat: document.getElementById('v-cat').value,
+    event: document.getElementById('v-event').value,
+    quote: parseInt(document.getElementById('v-quote').value)||0,
+    deposit: parseInt(document.getElementById('v-deposit').value)||0,
+    status: document.getElementById('v-status').value,
+    notes: document.getElementById('v-notes').value
+  });
+  saveLS('vendors', vendors);
+  closeModal('add-vendor-modal');
+  renderVendors();
+  showSnack('Vendor added ✓');
+}
+
+// ═══════════════════════════════════════════════
+//  CHECKLIST
+// ═══════════════════════════════════════════════
+function renderChecklist() {
+  const done = checklist.filter(c=>c.done).length;
+  const total = checklist.length;
+  document.getElementById('check-done').textContent = done;
+  document.getElementById('check-remaining').textContent = total - done;
+  document.getElementById('check-pct').textContent = Math.round(done/total*100) + '%';
+  document.getElementById('check-bar').style.width = Math.round(done/total*100) + '%';
+
+  const sections = [...new Set(checklist.map(c=>c.section))];
+  document.getElementById('checklist-body').innerHTML = sections.map(s => {
+    const items = checklist.filter(c=>c.section===s);
+    return `<div class="checklist-section-label">${s} <span style="color:var(--text-muted);font-weight:normal">(${items.filter(i=>i.done).length}/${items.length})</span></div>` +
+      items.map((t,i) => {
+        const idx = checklist.indexOf(t);
+        return `<div class="checklist-item" onclick="toggleCheck(${idx})">
+          <div class="check-box ${t.done?'checked':''}">${t.done?'✓':''}</div>
+          <div>
+            <div class="task-name ${t.done?'done':''}">${t.task}</div>
+          </div>
+        </div>`;
+      }).join('');
+  }).join('');
+}
+
+function toggleCheck(idx) {
+  checklist[idx].done = !checklist[idx].done;
+  saveLS('checklist', checklist);
+  renderChecklist();
+  renderDashboard();
+  showSnack(checklist[idx].done ? 'Task marked complete ✓' : 'Task marked pending');
+}
+
+// ═══════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  // Restore anything saved in this browser from a previous visit
+  extraGuests = loadLS('extraGuests', []);
+  GUESTS.push(...extraGuests);
+  vendors = loadLS('vendors', vendors);
+  checklist = loadLS('checklist', checklist);
+  seatingAssignments = loadLS('seating', seatingAssignments);
+
+  initCountdown();
+  renderDashboard();
+  renderEvents();
+  renderBudget();
+  renderGuests();
+  renderVendors();
+  renderChecklist();
+
+  // Deep-link support: open e.g. file.html#seating to land on a specific page
+  const hashPage = location.hash.replace('#', '');
+  if (hashPage && document.getElementById('page-' + hashPage)) navigate(hashPage);
+});
+</script>
+</body>
+</html>
